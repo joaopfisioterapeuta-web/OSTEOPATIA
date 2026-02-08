@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Cadeias Lesionais - Celso Lisboa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2C5F2D;
+            --primary-light: #97BC62;
+            --accent: #FF6B35;
+            --dark: #1a1a1a;
+            --gray: #4a4a4a;
+            --light-bg: #fafaf8;
+            --card-bg: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--light-bg);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+        
+        .header h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            background: white;
+            padding: 1rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        .tab {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            background: transparent;
+            color: var(--gray);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        .tab:hover {
+            background: var(--light-bg);
+            color: var(--primary);
+        }
+        
+        .tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .section {
+            background: var(--card-bg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .section h2 {
+            font-family: 'Crimson Pro', serif;
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .section h3 {
+            font-family: 'Crimson Pro', serif;
+            color: var(--dark);
+            font-size: 1.5rem;
+            margin: 1.5rem 0 1rem 0;
+            font-weight: 600;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, #FFF4E6 0%, #FFE8CC 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            margin: 1.5rem 0;
+        }
+        
+        .highlight strong {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            border-top: 3px solid var(--primary-light);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+        
+        .card h4 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .flowchart {
+            background: linear-gradient(to bottom, #f8fdf9, #ffffff);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            border: 2px solid var(--primary-light);
+        }
+        
+        .flow-item {
+            display: flex;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+            padding: 1.25rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(44, 95, 45, 0.08);
+            border-left: 3px solid var(--primary);
+        }
+        
+        .flow-number {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            min-width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .flow-content h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0.25rem;
+        }
+        
+        .badge-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .badge-accent {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .badge-info {
+            background: var(--primary-light);
+            color: var(--dark);
+        }
+        
+        .example-box {
+            background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 100%);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+            margin: 1.5rem 0;
+        }
+        
+        .example-box h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+            margin: 1.5rem 0;
+        }
+        
+        .warning-box h4 {
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+        }
+        
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-top: 0.75rem;
+        }
+        
+        li {
+            margin: 0.5rem 0;
+        }
+        
+        strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        code {
+            background: var(--light-bg);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            color: var(--accent);
+        }
+        
+        .case-study {
+            background: linear-gradient(to right, #ffffff, #f8fdf9);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            border: 2px solid var(--primary-light);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+        
+        .case-study h3 {
+            color: var(--accent);
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .chain-step {
+            background: white;
+            padding: 1rem 1.5rem;
+            margin: 0.75rem 0;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary-light);
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                width: 100%;
+            }
+            
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎯 Guia de Cadeias Lesionais</h1>
+        <p>Osteopatia - Centro Universitário Celso Lisboa</p>
+        <p style="font-size: 0.95rem; margin-top: 0.5rem; opacity: 0.9;">Prof. Vanessa Knust</p>
+    </div>
+    
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="openTab(event, 'intro')">📚 Introdução</button>
+            <button class="tab" onclick="openTab(event, 'metodo')">🔍 Método</button>
+            <button class="tab" onclick="openTab(event, 'anatomia')">🧠 Anatomia-Chave</button>
+            <button class="tab" onclick="openTab(event, 'padroes')">💡 Padrões</button>
+            <button class="tab" onclick="openTab(event, 'casos')">📋 Casos Reais</button>
+        </div>
+        
+        <!-- TAB 1: INTRODUÇÃO -->
+        <div id="intro" class="tab-content active">
+            <div class="section">
+                <h2>O que é uma Cadeia Lesional?</h2>
+                <p>Uma cadeia lesional é o <strong>encadeamento de disfunções osteopáticas</strong> que surgem no corpo como resposta a um trauma inicial (primário). O corpo cria compensações biomecânicas para manter equilíbrio e função, mas essas compensações geram outras disfunções em cascata.</p>
+                
+                <div class="highlight">
+                    <strong>🎯 Objetivo da Prova:</strong>
+                    <ol>
+                        <li>Identificar a <strong>lesão primária</strong> (sempre nos antecedentes!)</li>
+                        <li>Traçar toda a <strong>cadeia de compensações</strong> até os sintomas atuais</li>
+                        <li>Propor <strong>5 técnicas de tratamento</strong> adequadas</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Estrutura Padrão da Prova</h2>
+                <div class="flowchart">
+                    <div class="flow-item">
+                        <div class="flow-number">1</div>
+                        <div class="flow-content">
+                            <h4>ANTECEDENTES</h4>
+                            <p><strong>É AQUI QUE ESTÁ A LESÃO PRIMÁRIA!</strong> História pregressa do paciente:</p>
+                            <div>
+                                <span class="badge badge-primary">Whiplash</span>
+                                <span class="badge badge-primary">Entorse Tornozelo</span>
+                                <span class="badge badge-primary">Cesariana</span>
+                                <span class="badge badge-primary">Queda</span>
+                                <span class="badge badge-primary">Cirurgia</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-item">
+                        <div class="flow-number">2</div>
+                        <div class="flow-content">
+                            <h4>HDA (História da Doença Atual)</h4>
+                            <p>Quando começaram os sintomas, evolução, relação temporal com eventos específicos</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-item">
+                        <div class="flow-number">3</div>
+                        <div class="flow-content">
+                            <h4>QUEIXAS PRINCIPAIS</h4>
+                            <p>Sintomas que o paciente relata: dor, restrição, alterações funcionais, sintomas viscerais</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-item">
+                        <div class="flow-number">4</div>
+                        <div class="flow-content">
+                            <h4>EXAME FÍSICO</h4>
+                            <p>Estrela de Maigne, Testes de Mitchell, Testes sacrais, Esclerótomo, Lift/Captor, Testes cranianos</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-item">
+                        <div class="flow-number">5</div>
+                        <div class="flow-content">
+                            <h4>DISFUNÇÕES ENCONTRADAS</h4>
+                            <p>Lista sistemática: crânio, cervical, torácica, lombar, sacro/pelve, MMII, vísceras</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-item">
+                        <div class="flow-number">6</div>
+                        <div class="flow-content">
+                            <h4>TAREFA</h4>
+                            <p><strong>"Resolva essa cadeia e cite 5 técnicas"</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Conceitos Fundamentais</h2>
+                <div class="cards">
+                    <div class="card">
+                        <h4>🔴 Lesão Primária</h4>
+                        <p>A PRIMEIRA disfunção. Está sempre nos antecedentes. É o ponto de partida obrigatório.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>🟡 Lesões Secundárias</h4>
+                        <p>Compensações que o corpo cria para manter função e equilíbrio.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>🟢 Sintomas Atuais</h4>
+                        <p>Manifestações clínicas no FIM da cadeia. São as queixas do paciente.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>🔵 Captores</h4>
+                        <p>Estruturas que perpetuam disfunções: cicatrizes, vísceras, ATM, pés. Lift positivo = captor!</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>⬆️ Cadeias Ascendentes</h4>
+                        <p>Lesão MMII → Pelve → Coluna → Crânio</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>⬇️ Cadeias Descendentes</h4>
+                        <p>Lesão Crânio/Cervical → Coluna → Pelve → MMII</p>
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>⚠️ ATENÇÃO!</h4>
+                    <p>Nem sempre a dor está onde começou o problema! A lesão primária pode estar DISTANTE do sintoma atual. Um whiplash de 10 anos atrás pode causar lombalgia hoje!</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TAB 2: MÉTODO -->
+        <div id="metodo" class="tab-content">
+            <div class="section">
+                <h2>Metodologia Passo a Passo</h2>
+                
+                <div class="highlight">
+                    <strong>🎓 Fórmula da Cadeia:</strong>
+                    <p>ANTECEDENTES (lesão 1ª) → COMPENSAÇÕES BIOMECÂNICAS → ENVOLVIMENTO VISCERAL/FASCIAL → SINTOMAS FINAIS</p>
+                </div>
+                
+                <div class="flowchart">
+                    <div class="flow-item">
+                        <div class="flow-number">1</div>
+                        <div class="flow-content">
+                            <h4>Identifique a Lesão Primária (ANTECEDENTES)</h4>
+                            <p><strong>SEMPRE nos antecedentes!</strong> Padrões comuns:</p>
+                            <ul>
+                                <li><strong>Whiplash:</strong> Compressão SEB + torção + anterioridade cervical/torácica</li>
+                                <li><strong>Entorse tornozelo:</strong> Compressão tíbio-társica + tálus anterior + calcâneo valgo/varo</li>
+                                <li><strong>Cesariana:</strong> Aderências fasciais abdominais + captor cicatricial</li>
+                                <li><strong>Queda cóccix:</strong> Extensão sacral + compensação ilíacos</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-item">
+                        <div class="flow-number">2</div>
+                        <div class="flow-content">
+                            <h4>Trace as Compensações - USE ANATOMIA!</h4>
+                            <ul>
+                                <li><strong>Cadeias musculares:</strong> Posterior, Anterior, Lateral</li>
+                                <li><strong>Fáscias:</strong> Continuidade fascial (plantar → cervical)</li>
+                                <li><strong>Ligamentos:</strong> Ílio-lombar, gastro-frênico, freno-cólico</li>
+                                <li><strong>Pilares diafragmáticos:</strong> D (T12-L3), E (L1-L2)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-item">
+                        <div class="flow-number">3</div>
+                        <div class="flow-content">
+                            <h4>Identifique Captores Viscerais/Cicatriciais</h4>
+                            <p>Se "lift positivo" ou "melhora durante teste":</p>
+                            <ul>
+                                <li><strong>Cicatrizes:</strong> Cesariana, apendicectomia → aderências</li>
+                                <li><strong>Vísceras:</strong> Estômago (lig. gastro-frênico → diafragma → lombar)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-item">
+                        <div class="flow-number">4</div>
+                        <div class="flow-content">
+                            <h4>Conecte ao Sistema Nervoso</h4>
+                            <ul>
+                                <li><strong>NC X (Vago):</strong> Compressão FJ → gastrite, constipação</li>
+                                <li><strong>Nervo Frênico (C3-C4-C5):</strong> Inerva diafragma</li>
+                                <li><strong>NET (T5-T9):</strong> Gânglio Celíaco → controla esfíncteres gástricos</li>
+                                <li><strong>Plexo Lombar (L3):</strong> Gânglio mesentérico → intestino</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-item">
+                        <div class="flow-number">5</div>
+                        <div class="flow-content">
+                            <h4>Finalize nos Sintomas</h4>
+                            <p>Compensações devem EXPLICAR as queixas:</p>
+                            <ul>
+                                <li><strong>Lombalgia:</strong> L2/L4/L5, sacro, ilíacos, QL, pilares</li>
+                                <li><strong>Cefaleia:</strong> Compressão SEB, drenagem comprometida</li>
+                                <li><strong>Gastrite:</strong> T5-T6 + NC X + distress</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-item">
+                        <div class="flow-number">6</div>
+                        <div class="flow-content">
+                            <h4>Escolha 5 Técnicas VARIADAS</h4>
+                            <p>Diversifique! Estrutural + Fascial + Visceral + Craniana</p>
+                            <p><strong>Priorize tratar a lesão primária!</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TAB 3: ANATOMIA-CHAVE -->
+        <div id="anatomia" class="tab-content">
+            <div class="section">
+                <h2>🫁 Diafragma - O Grande Conector</h2>
+                <p>O diafragma conecta TÓRAX, ABDOME e LOMBAR. Praticamente TODA cadeia passa por ele!</p>
+                
+                <div class="cards">
+                    <div class="card">
+                        <h4>Pilares Diafragmáticos</h4>
+                        <ul>
+                            <li><strong>Pilar Direito:</strong> T12-L3 (mais largo/longo)</li>
+                            <li><strong>Pilar Esquerdo:</strong> L1-L2</li>
+                            <li><strong>CRUCIAL:</strong> Tensão diafragma → traciona pilares → posterioridade L1/L2!</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Inervação</h4>
+                        <ul>
+                            <li><strong>Nervo Frênico:</strong> C3-C4-C5</li>
+                            <li>"C3, 4 e 5 mantém o diafragma vivo"</li>
+                            <li>C3 disfunção → tensão diafragmática</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Ligamentos Viscerais</h4>
+                        <ul>
+                            <li><strong>Gastro-Frênico:</strong> Estômago ↔ Diafragma</li>
+                            <li><strong>Gastro-Cólico:</strong> Estômago ↔ Intestino</li>
+                            <li><strong>Freno-Cólico:</strong> Diafragma ↔ Flexura E cólon</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>🧠 Conexões Neurológicas Importantes</h2>
+                <div class="cards">
+                    <div class="card">
+                        <h4>Nervo Vago (NC X)</h4>
+                        <p><strong>Sai do crânio pelo Forame Jugular (FJ)</strong></p>
+                        <p><strong>Parassimpático:</strong></p>
+                        <ul>
+                            <li>↑ suco gástrico e enzimas</li>
+                            <li>↑ peristaltismo</li>
+                        </ul>
+                        <p><strong>Disfunção:</strong> Compressão SEB/temporal → Fecha FJ → gastrite, constipação</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>NET (T5-T6-T7-T8-T9)</h4>
+                        <p><strong>Nervos Esplâncnicos Torácicos → Gânglio Celíaco</strong></p>
+                        <p><strong>Simpático:</strong></p>
+                        <ul>
+                            <li>Inibe peristaltismo</li>
+                            <li>FECHA cárdia e piloro</li>
+                        </ul>
+                        <p><strong>Disfunção:</strong> T5-T6 → gastrite, refluxo</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Plexo Lombar (L1-L4)</h4>
+                        <p><strong>→ Gânglio Mesentérico Inferior</strong></p>
+                        <p><strong>Inerva:</strong> Intestino grosso</p>
+                        <p><strong>Disfunção:</strong> L3 posterior → constipação</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>🦴 Ligamento Ílio-Lombar</h2>
+                <div class="example-box">
+                    <h4>Biomecânica Crucial</h4>
+                    <ul>
+                        <li><strong>Feixe Superior (L4):</strong> Ilíaco Posterior → Rotação HOMOLATERAL de L4</li>
+                        <li><strong>Feixe Inferior (L5):</strong> Ilíaco Anterior → Rotação CONTRALATERAL de L5</li>
+                    </ul>
+                    <p style="margin-top: 1rem;"><strong>Exemplo:</strong> Ilíaco Posterior D → L4 roda para DIREITA (mesmo lado)</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>🧠 Eixo Hipotálamo-Hipófise</h2>
+                <p><strong>Compressão SEB →</strong> Tensão dura-máter → Seio cavernoso → Artérias/veias hipofisárias</p>
+                <p><strong>Consequências:</strong></p>
+                <ul>
+                    <li>↓ T3/T4 (tireoide) → metabolismo lento</li>
+                    <li>↓ Cortisol (adrenal) → resposta ao estresse comprometida</li>
+                    <li><strong>Resultado: Cansaço fácil, fadiga crônica</strong></li>
+                </ul>
+                
+                <div class="warning-box">
+                    <h4>Eustress vs Distress</h4>
+                    <p><strong>Eustress:</strong> Estresse BOM, temporário (paixão, competição)</p>
+                    <p><strong>Distress:</strong> Estresse CRÔNICO (demissão, trauma não resolvido) → Gastrite!</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TAB 4: PADRÕES -->
+        <div id="padroes" class="tab-content">
+            <div class="section">
+                <h2>💡 Padrões Identificados nos Casos Reais</h2>
+                
+                <div class="example-box">
+                    <h4>🚗 Whiplash SEMPRE Causa:</h4>
+                    <ol>
+                        <li><strong>Compressão SEB</strong> (occipital encastrado entre temporais)</li>
+                        <li><strong>Torção/Lateral Strain</strong></li>
+                        <li><strong>Anterioridade Cervical Média</strong> (C5-C6)</li>
+                        <li><strong>Anterioridade Torácica</strong> (T5-T6)</li>
+                        <li><strong>Extensão Sacral</strong> (sacro encastrado entre ilíacos)</li>
+                        <li><strong>Tensão Dura-Máter</strong> (URGÊNCIA OSTEOPÁTICA!)</li>
+                    </ol>
+                </div>
+                
+                <div class="example-box">
+                    <h4>🔥 Gastrite/Refluxo - Busque:</h4>
+                    <ul>
+                        <li><strong>T5-T6-T7-T8-T9</strong> (NET → Gânglio Celíaco → Simpático)</li>
+                        <li><strong>NC X</strong> (Vago → Parassimpático)</li>
+                        <li><strong>Desequilíbrio Simpático/Parassimpático</strong></li>
+                        <li><strong>Distress</strong> (estresse crônico - não eustress!)</li>
+                        <li><strong>Estômago em ptose</strong> (lig. gastro-frênico)</li>
+                    </ul>
+                </div>
+                
+                <div class="example-box">
+                    <h4>💩 Constipação - Busque:</h4>
+                    <ul>
+                        <li><strong>NC X</strong> (fechamento FJ → ↓ parassimpático)</li>
+                        <li><strong>L3</strong> (plexo lombar → gânglio mesentérico inferior)</li>
+                        <li><strong>SNE</strong> (Sistema Nervoso Entérico comprometido)</li>
+                        <li><strong>Lig. Freno-Cólico</strong> (diafragma → flexura E cólon)</li>
+                    </ul>
+                </div>
+                
+                <div class="example-box">
+                    <h4>✂️ Cicatrizes como CAPTORES:</h4>
+                    <ul>
+                        <li><strong>Cesariana:</strong> Aderências abdominais → Lombalgia</li>
+                        <li><strong>Apendicectomia:</strong> Aderências ilíacas D → Lombalgia</li>
+                        <li><strong>Cirurgia Bariátrica:</strong> Perda peso rápida + aderências → Ptose visceral</li>
+                        <li><strong>LIFT POSITIVO = CAPTOR!</strong></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>📝 Dicas de Ouro</h2>
+                <div class="cards">
+                    <div class="card">
+                        <h4>1. Sempre Antecedentes</h4>
+                        <p>SEMPRE comece pelos ANTECEDENTES - lesão primária está aí!</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>2. Diafragma é Rei</h4>
+                        <p>Diafragma conecta TUDO - praticamente toda cadeia passa por ele</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>3. Lift = Captor</h4>
+                        <p>LIFT positivo é chave diagnóstica de captor!</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>4. Whiplash = Padrão</h4>
+                        <p>Whiplash tem padrão previsível - memorize!</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>5. Gastrite = T5+NCX</h4>
+                        <p>Gastrite = pense T5-T6 + NC X + Distress</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>6. Lig. Ílio-Lombar</h4>
+                        <p>Ilíaco post → L4 homolateral / Ilíaco ant → L5 contralateral</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TAB 5: CASOS REAIS -->
+        <div id="casos" class="tab-content">
+            <div class="case-study">
+                <h3>📋 CASO 1: Entorse Tornozelo → Lombalgia</h3>
+                <p><strong>Paciente:</strong> Feminino, 39 anos</p>
+                <p><strong>Queixa:</strong> Lombalgia à E + Síndrome femoropatelar bilateral (pior E)</p>
+                <p><strong>Antecedente:</strong> Entorse tornozelo E há 2 anos + Cesariana (10 anos) + Cirurgia bariátrica (-30kg)</p>
+                
+                <h4 style="margin-top: 1.5rem;">🔗 Resolução da Cadeia:</h4>
+                
+                <div class="chain-step">1º → ENTORSE TORNOZELO E (2 anos) - LESÃO PRIMÁRIA</div>
+                <div class="chain-step">2º → Compressão Tíbio-Társica E + Tálus Anterior E</div>
+                <div class="chain-step">3º → Calcâneo Póstero-Externo E (VALGO) - Pé plano</div>
+                <div class="chain-step">4º → Lateralidade Interna Joelho E - Tensão LCL + TFL</div>
+                <div class="chain-step">5º → Perna Curta Funcional E</div>
+                <div class="chain-step">6º → AIL Póstero-Inferior E</div>
+                <div class="chain-step">7º → CAPTOR: Cicatriz Cesariana (aderências fasciais)</div>
+                <div class="chain-step">8º → L2 Posterior E (FRS E) - Tensão psoas + relação vísceras</div>
+                <div class="chain-step">9º → L5 Posterior D - Contracompensação</div>
+                <div class="chain-step">🎯 → SINTOMAS: Lombalgia à E + Síndrome femoropatelar</div>
+                
+                <h4 style="margin-top: 1.5rem;">🔧 5 Técnicas:</h4>
+                <ol>
+                    <li><strong>TUG para Descompressão Tíbio-Társica E</strong></li>
+                    <li><strong>Thrust para Tálus Anterior E</strong></li>
+                    <li><strong>Músculo Energia para AIL Póstero-Inferior E</strong></li>
+                    <li><strong>Liberação da Cicatriz de Cesariana</strong></li>
+                    <li><strong>HVLA para L2 FRS E</strong></li>
+                </ol>
+            </div>
+            
+            <div class="case-study">
+                <h3>📋 CASO 2: Whiplash → Gastrite + Cefaleia</h3>
+                <p><strong>Paciente:</strong> Feminino, 42 anos</p>
+                <p><strong>Queixa:</strong> Dor torácica + Lombar + Cefaleia congestiva + Zumbido D</p>
+                <p><strong>HDA:</strong> Gastrite há 5 anos (iniciou após demissão de emprego amado)</p>
+                <p><strong>Antecedente:</strong> WHIPLASH há 12 anos</p>
+                
+                <h4 style="margin-top: 1.5rem;">🔗 Resolução da Cadeia:</h4>
+                
+                <div class="chain-step">1º → WHIPLASH (12 anos) - LESÃO PRIMÁRIA</div>
+                <div class="chain-step">2º → Compressão SEB + Torção SEB E + Lateral Strain E</div>
+                <div class="chain-step">3º → Temporal E em RI → Fecha Forame Jugular</div>
+                <div class="chain-step">4º → NC X (Vago) comprimido → ↓ Parassimpático</div>
+                <div class="chain-step">5º → DISTRESS crônico (demissão) → Eixo Hipotálamo-Hipófise</div>
+                <div class="chain-step">6º → C3 ERS D → Inervação frênica</div>
+                <div class="chain-step">7º → T7-T8 → NET → Gânglio Celíaco (Simpático)</div>
+                <div class="chain-step">8º → ESTÔMAGO em Ptose (Lift +) - Lig. Gastro-Frênico</div>
+                <div class="chain-step">9º → DIAFRAGMA hipertônico → Pilares (T12-L3, L1-L2)</div>
+                <div class="chain-step">10º → L1-L2 + L5 em disfunção</div>
+                <div class="chain-step">11º → AIL E Póstero-Inf + Ilíaco E Ant + Perna curta E</div>
+                <div class="chain-step">🎯 → SINTOMAS: Gastrite (↓parassimpático + ↑simpático + distress)</div>
+                <div class="chain-step">🎯 → Cefaleia (compressão SEB), Zumbido D (temporal E RI)</div>
+                
+                <h4 style="margin-top: 1.5rem;">🔧 5 Técnicas:</h4>
+                <ol>
+                    <li><strong>Descompressão de SEB</strong> (lesão primária!)</li>
+                    <li><strong>CV4 (Compressão V4)</strong></li>
+                    <li><strong>Liberação do Diafragma</strong></li>
+                    <li><strong>Mobilização Visceral do Estômago</strong></li>
+                    <li><strong>HVLA para T7-T8</strong></li>
+                </ol>
+            </div>
+            
+            <div class="case-study">
+                <h3>📋 CASO 3: Whiplash Lateral → Constipação</h3>
+                <p><strong>Queixa:</strong> Respiração superficial + Constipação + Lombalgia + Cervicalgia + Cansaço fácil + Lacrimejamento</p>
+                <p><strong>Antecedente:</strong> Acidente carro 1 SEMANA antes (impacto lateral E→D)</p>
+                
+                <h4 style="margin-top: 1.5rem;">🔗 Resolução da Cadeia:</h4>
+                
+                <div class="chain-step">1º → ACIDENTE CARRO lateral (1 sem) - LESÃO PRIMÁRIA</div>
+                <div class="chain-step">2º → Compressão SEB + Temporal D em Extensão</div>
+                <div class="chain-step">3º → Fechamento FJ → NC X comprimido → ↓ Parassimpático</div>
+                <div class="chain-step">4º → Eixo Hipotálamo-Hipófise → ↓T3/T4, cortisol → CANSAÇO</div>
+                <div class="chain-step">5º → N. Petroso Maior (temp D) → LACRIMEJAMENTO</div>
+                <div class="chain-step">6º → C1-C2 + C3 ERS D</div>
+                <div class="chain-step">7º → T5 + T8 ERS E</div>
+                <div class="chain-step">8º → DIAFRAGMA hipertônico → RESPIRAÇÃO SUPERFICIAL</div>
+                <div class="chain-step">9º → INTESTINO: Lig. Freno-Cólico</div>
+                <div class="chain-step">10º → L3 → Plexo Lombar → Gânglio Mesentérico → SNE</div>
+                <div class="chain-step">🎯 → CONSTIPAÇÃO (NC X + L3 + SNE + Lig. freno-cólico)</div>
+                
+                <h4 style="margin-top: 1.5rem;">🔧 5 Técnicas:</h4>
+                <ol>
+                    <li><strong>Descompressão de SEB</strong></li>
+                    <li><strong>Temporal Rocking D</strong></li>
+                    <li><strong>Liberação Diafragma</strong></li>
+                    <li><strong>Mobilização Visceral Intestino</strong></li>
+                    <li><strong>HVLA C3 ERS D</strong></li>
+                </ol>
+            </div>
+            
+            <div class="highlight">
+                <strong>💡 Nota:</strong> Para ver TODOS os casos detalhados (incluindo Motorista de Ônibus e Queda Futebol), consulte o arquivo "CASOS-REAIS-RESOLVIDOS.md" que acompanha este guia!
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function openTab(evt, tabName) {
+            // Esconder todos os conteúdos
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+            
+            // Remover classe active de todos os botões
+            const tabs = document.getElementsByClassName('tab');
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+            
+            // Mostrar conteúdo atual
+            document.getElementById(tabName).classList.add('active');
+            
+            // Adicionar classe active ao botão clicado
+            evt.currentTarget.classList.add('active');
+            
+            // Scroll para o topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
