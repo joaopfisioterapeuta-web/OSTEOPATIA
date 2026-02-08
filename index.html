@@ -358,11 +358,15 @@
     
     <div class="container">
         <div class="tabs">
-            <button class="tab active" onclick="openTab(event, 'intro')">📚 Introdução</button>
+            <button class="tab active" onclick="openTab(event, 'intro')">📚 Intro</button>
             <button class="tab" onclick="openTab(event, 'metodo')">🔍 Método</button>
-            <button class="tab" onclick="openTab(event, 'anatomia')">🧠 Anatomia-Chave</button>
+            <button class="tab" onclick="openTab(event, 'anatomia')">🧠 Anatomia</button>
+            <button class="tab" onclick="openTab(event, 'traumas')">💥 Traumas</button>
+            <button class="tab" onclick="openTab(event, 'forame')">🔴 Forame</button>
+            <button class="tab" onclick="openTab(event, 'sacro')">🔄 Sacro</button>
             <button class="tab" onclick="openTab(event, 'padroes')">💡 Padrões</button>
-            <button class="tab" onclick="openTab(event, 'casos')">📋 Casos Reais</button>
+            <button class="tab" onclick="openTab(event, 'casos')">📋 Casos</button>
+            <button class="tab" onclick="openTab(event, 'testes')">⚕️ Testes</button>
         </div>
         
         <!-- TAB 1: INTRODUÇÃO -->
@@ -666,6 +670,256 @@
                     <h4>Eustress vs Distress</h4>
                     <p><strong>Eustress:</strong> Estresse BOM, temporário (paixão, competição)</p>
                     <p><strong>Distress:</strong> Estresse CRÔNICO (demissão, trauma não resolvido) → Gastrite!</p>
+                </div>
+            </div>
+        </div>
+        
+        
+        <!-- TAB 4: TRAUMAS ESPECÍFICOS -->
+        <div id="traumas" class="tab-content">
+            <div class="section">
+                <h2>💥 Traumas Específicos</h2>
+                
+                <div class="case-study">
+                    <h3>🤚 Queda de Frente (Mão Espalmada)</h3>
+                    <p><strong>Mecanismo:</strong> Paciente cai para frente e espalma mão no chão</p>
+                    
+                    <h4 style="margin-top: 1.5rem;">Cadeia Ascendente MMSS:</h4>
+                    <div class="chain-step">PUNHO (flexão) → RÁDIO (cabeça posterior) → ULNA (rot. externa)</div>
+                    <div class="chain-step">COTOVELO (valgo) → ÚMERO (rot. interna) → CLAVÍCULA (rot. anterior)</div>
+                    <div class="chain-step">1ª COSTELA (posterior/elevada) → T1 (posterioridade homolateral)</div>
+                    
+                    <div class="cards" style="margin-top: 1.5rem;">
+                        <div class="card">
+                            <h4>Sintomas</h4>
+                            <ul>
+                                <li>Dor punho</li>
+                                <li>Restrição pronação/supinação</li>
+                                <li>Dor lateral cotovelo (valgo, LCM)</li>
+                                <li>Ombro anteriorizado</li>
+                                <li>Cervicalgia alta</li>
+                                <li>Parestesia MMSS (desfiladeiro)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="card">
+                            <h4>5 Técnicas</h4>
+                            <ol>
+                                <li>Mobilização Rádio-Ulnar</li>
+                                <li>Thrust Úmero</li>
+                                <li>Liberação 1ª Costela</li>
+                                <li>Liberação Escalenos</li>
+                                <li>HVLA T1</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="case-study">
+                    <h3>🥊 Trauma Facial (Pterion)</h3>
+                    
+                    <div class="warning-box">
+                        <h4>⚠️ PTERION - Ponto Fraco do Crânio</h4>
+                        <p><strong>Junção:</strong> Frontal + Parietal + Temporal + Esfenoide</p>
+                        <p><strong>Perigo:</strong> Região mais FINA do crânio, artéria meníngea média passa atrás!</p>
+                    </div>
+                    
+                    <h4>Cadeia Descendente (via Dura-Máter):</h4>
+                    <div class="chain-step">Impacto Pterion → Imobilidade ossos cranianos → Compressão SEB</div>
+                    <div class="chain-step">Tensão DURA-MÁTER (occipital → C2-C3 → S2)</div>
+                    <div class="chain-step">C1-C2 → Torácica → Lombar → SACRO</div>
+                    
+                    <div class="example-box">
+                        <h4>Por que Crânio afeta Sacro?</h4>
+                        <p>Dura-máter conecta DIRETAMENTE: Occipital → C2-C3 → S2</p>
+                        <p><strong>Tensão craniana = Tensão sacral IMEDIATA!</strong></p>
+                    </div>
+                </div>
+                
+                <div class="case-study">
+                    <h3>🚗 Whiplash Detalhado (Cinto)</h3>
+                    
+                    <h4>3 FASES do Trauma:</h4>
+                    <div class="cards">
+                        <div class="card">
+                            <h4>1. Aceleração</h4>
+                            <p>Hiperextensão cervical</p>
+                        </div>
+                        <div class="card">
+                            <h4>2. Desaceleração</h4>
+                            <p>Cinto segura tórax, cabeça chicoteia → Hiperflexão</p>
+                        </div>
+                        <div class="card">
+                            <h4>3. Impacto</h4>
+                            <p>Occipital bate no encosto → Encastramento</p>
+                        </div>
+                    </div>
+                    
+                    <div class="highlight">
+                        <strong>Papel do CINTO:</strong>
+                        <p>Segura tórax mas cabeça continua!</p>
+                        <ul>
+                            <li>Tensão ESCALENOS</li>
+                            <li>Compressão N. FRÊNICO (C3-C4-C5)</li>
+                            <li>Compressão V. JUGULAR</li>
+                            <li>Desfiladeiro Torácico</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TAB 5: FORAME JUGULAR -->
+        <div id="forame" class="tab-content">
+            <div class="section">
+                <h2>🔴 Forame Jugular</h2>
+                <p><strong>Entre:</strong> Temporal (porção petrosa) + Occipital (basilar)</p>
+                
+                <div class="warning-box">
+                    <h4>⚠️ Por que é TÃO importante?</h4>
+                    <p>SAÍDA de 3 nervos cranianos VITAIS + drenagem venosa!</p>
+                    <p><strong>Compressão FJ = Sintomas SISTÊMICOS!</strong></p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Conteúdo do FJ (4 estruturas)</h2>
+                
+                <div class="cards">
+                    <div class="card">
+                        <h4>NC IX (Glossofaríngeo)</h4>
+                        <p><strong>Funções:</strong></p>
+                        <ul>
+                            <li>Sensitiva: paladar (1/3 posterior língua)</li>
+                            <li>Motora: deglutição</li>
+                            <li>Parassimpática: salivação</li>
+                        </ul>
+                        <p style="margin-top:0.75rem;"><strong>Sintomas:</strong> Boca seca, perda paladar, dificuldade deglutir</p>
+                    </div>
+                    
+                    <div class="card" style="border-top-color: #dc3545;">
+                        <h4>NC X (VAGO) ⭐</h4>
+                        <p><strong>Parassimpático:</strong></p>
+                        <ul>
+                            <li>❤️ Coração: ↓FC</li>
+                            <li>🍽️ Estômago: ↑suco gástrico, ↑peristaltismo</li>
+                            <li>🥖 Intestino: ↑motilidade</li>
+                        </ul>
+                        <p style="margin-top:0.75rem;"><strong>Compressão →</strong> Gastrite, Constipação, Insônia, Ansiedade, Palpitação</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>NC XI (Acessório)</h4>
+                        <p><strong>Funções Motoras:</strong></p>
+                        <ul>
+                            <li>Trapézio</li>
+                            <li>ECOM</li>
+                        </ul>
+                        <p style="margin-top:0.75rem;"><strong>Sintomas:</strong> Trapezalgia, Cervicalgia, Ombro caído</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Veia Jugular Interna</h4>
+                        <p><strong>Drenagem venosa craniana</strong></p>
+                        <p style="margin-top:0.75rem;"><strong>Sintomas:</strong> Cefaleia congestiva, Cabeça pesada, Cefaleia retro-orbitária, Vertigem</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Tratamento do FJ</h2>
+                <div class="cards">
+                    <div class="card">
+                        <h4>1. Descompressão SEB</h4>
+                        <p>PRIORIDADE #1!</p>
+                    </div>
+                    <div class="card">
+                        <h4>2. Descompressão Suboccipitais</h4>
+                        <p>Reto posterior, Oblíquos</p>
+                    </div>
+                    <div class="card">
+                        <h4>3. Temporal Rocking</h4>
+                        <p>Mobilizar temporal (RI)</p>
+                    </div>
+                    <div class="card">
+                        <h4>4. Lift Occipital</h4>
+                        <p>Tração posterior/superior</p>
+                    </div>
+                    <div class="card">
+                        <h4>5. CV4</h4>
+                        <p>Relaxar dura-máter</p>
+                    </div>
+                    <div class="card">
+                        <h4>6. Drenagem Venosa</h4>
+                        <p>Lift frontal, bombeamento</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TAB 6: TDD vs TEE -->
+        <div id="sacro" class="tab-content">
+            <div class="section">
+                <h2>🔄 Torções Sacrais</h2>
+                
+                <div class="example-box">
+                    <h4>TDD (Torção Direita / Eixo Direito)</h4>
+                    <p><strong>Causa:</strong> Perna Curta DIREITA</p>
+                    <div class="chain-step">Perna curta D → Ilíaco D anterior → Base sacra E anterior → AIL D póstero-inferior</div>
+                    <p style="margin-top:1rem;"><strong>Crânio:</strong> Asa maior esfenoide D SOBE → Torção SEB D</p>
+                </div>
+                
+                <div class="example-box">
+                    <h4>TEE (Torção Esquerda / Eixo Esquerdo)</h4>
+                    <p><strong>Causa:</strong> Perna Curta ESQUERDA</p>
+                    <div class="chain-step">Perna curta E → Ilíaco E anterior → Base sacra D anterior → AIL E póstero-inferior</div>
+                    <p style="margin-top:1rem;"><strong>Crânio:</strong> Asa maior esfenoide E SOBE → Torção SEB E</p>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>⚠️ TEE + Congestão Visceral</h4>
+                    <p>TEE tende a ter MAIS sintomas viscerais:</p>
+                    <ul>
+                        <li>Fígado à D (compressão)</li>
+                        <li>Estômago à E (lig. gastro-frênico)</li>
+                        <li>Cólon descendente à E (lig. freno-cólico)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TAB 7: TESTES -->
+        <div id="testes" class="tab-content">
+            <div class="section">
+                <h2>⚕️ Protocolos e Testes</h2>
+                
+                <div class="cards">
+                    <div class="card">
+                        <h4>Teste de Adson</h4>
+                        <p><strong>Objetivo:</strong> Desfiladeiro torácico</p>
+                        <p><strong>Execução:</strong> Inspiração + Rotação cabeça + Extensão pescoço</p>
+                        <p><strong>Positivo:</strong> ↓ ou ausência pulso radial</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Teste de Mitchell</h4>
+                        <p><strong>Objetivo:</strong> Identificar ERS vs FRS</p>
+                        <p><strong>Fase 1:</strong> Palpar posterioridade</p>
+                        <p><strong>Fase 2 (Esfinge):</strong> Some = ERS, Piora = FRS</p>
+                        <p><strong>Fase 3 (Prece):</strong> Some = FRS, Piora = ERS</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Quick Screening</h4>
+                        <p><strong>Objetivo:</strong> Hipomobilidade global</p>
+                        <p>Flexão, Extensão, Lateroflexões, Rotações</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>Descompressão Suboccipitais</h4>
+                        <p><strong>Músculos:</strong> Reto posterior maior/menor, Oblíquos</p>
+                        <p><strong>ESSENCIAL</strong> para abrir Forame Jugular!</p>
+                    </div>
                 </div>
             </div>
         </div>
